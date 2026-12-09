@@ -1,7 +1,7 @@
 # Roadmap
 
-- **M0 — Foundation:** package, CLI, schemas, logging, safe collector contract, tests, CI.
-- **M1 — Read-only collectors:** process and network inventory on Windows/Linux, with explicit permissions and error reporting.
+- **M0 — Foundation:** package, CLI, schemas, logging, safe collector contract, tests, CI. Complete.
+- **M1 — Read-only collectors:** process and network inventory on Windows/Linux, with explicit permissions and error reporting. In progress.
 - **M2 — Detection engine:** evidence-backed rules, severity/confidence calibration, unit tests per rule.
 - **M3 — Manual scanner:** scoped scans, findings store, JSON reports.
 - **M4 — Monitoring:** event-driven collection plus periodic reconciliation and local buffering.
