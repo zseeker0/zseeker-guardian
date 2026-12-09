@@ -22,7 +22,7 @@ This folder is the canonical implementation plan for Codex and human contributor
 - M0 foundation: implemented; CI passed on Windows/Linux with Python 3.12/3.13.
 - M1: initial collectors, CLI commands, and unit tests have been committed. Do not call M1 complete until CI and real-host checks pass.
 
-The latest audited CI run at the time this plan was written failed only at Ruff format check because `src/zguardian/collectors/processes.py` needs formatting. Lint passed; tests were skipped after the format step failed. Fix this first, rerun CI, and then continue M1 validation. See the GitHub Actions page for live status.
+The latest GitHub Actions run for `9e10b65` (run #39) failed at Ruff format check on all four matrix jobs. Lint passed; tests were skipped. Local commit `3776bb6` fixes the formatting issue, and local Ruff plus pytest checks pass on Windows with Python 3.12.10. The fix has not yet been pushed, so CI must be rerun. Windows smoke results and the remaining Linux validation are tracked in [M1 validation](M1_VALIDATION.md).
 
 ## Change control
 

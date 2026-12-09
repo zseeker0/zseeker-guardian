@@ -72,3 +72,15 @@ def test_network_collector_preserves_permission_error(monkeypatch) -> None:
 
     assert result.items == ()
     assert result.errors == ("network enumeration: AccessDenied",)
+
+
+def test_network_collector_preserves_windows_api_error(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "psutil.net_connections",
+        lambda kind: (_ for _ in ()).throw(RuntimeError("GetExtendedTcpTable failed")),
+    )
+
+    result = NetworkCollector().collect()
+
+    assert result.items == ()
+    assert result.errors == ("network enumeration: RuntimeError",)

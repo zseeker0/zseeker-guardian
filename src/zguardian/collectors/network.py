@@ -40,7 +40,7 @@ class NetworkCollector(Collector[NetworkConnectionRecord]):
                         status=connection.status,
                     )
                 )
-        except psutil.Error as exc:
+        except (psutil.Error, OSError, RuntimeError) as exc:
             errors.append(f"network enumeration: {type(exc).__name__}")
 
         return CollectionResult(items=tuple(records), errors=tuple(errors))

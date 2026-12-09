@@ -13,32 +13,15 @@ This file is the operational handoff for Codex after cloning the repository.
 
 Do not immediately rewrite the project or create a new scaffold.
 
-## 2. First task on current checkout
+## 2. Current checkout and next tasks
 
-The latest audited M1 CI run failed at Ruff format check. The log identified only:
+The M1 formatting failure was fixed in local commit `3776bb6` (`style: format process collector`). On Windows 11 AMD64 with Python 3.12.10, local Ruff lint, Ruff format, and pytest pass. Windows CLI smoke checks are recorded in [M1 validation](M1_VALIDATION.md); the network inventory correctly reports a warning when this host's `GetExtendedTcpTable` call fails.
 
-```text
-src/zguardian/collectors/processes.py
-```
-
-Ruff lint passed. The format check stopped the pipeline, so tests were skipped in that run.
-
-Run locally:
-
-```bash
-python -m pip install -e ".[dev]"
-ruff check .
-ruff format --check .
-pytest
-```
-
-If formatting is still the only issue, run `ruff format src/zguardian/collectors/processes.py`, inspect the diff, run all three checks again, then commit the smallest correction. Do not weaken or remove the format check.
-
-Then:
-- Confirm all four CI jobs pass (Windows/Linux × Python 3.12/3.13).
-- Review test output, not only the green badge.
-- Test `zguardian scan processes` and `zguardian scan network` on a real Windows host and a real Linux host.
-- Record OS version, Python version, command, result counts, warnings, and limitations. Do not upload private process/network data to GitHub.
+The fix and follow-up collector correction are local and have not yet been pushed. Next:
+- Review and push the local commits so GitHub Actions can run.
+- Confirm all four CI jobs pass (Windows/Linux × Python 3.12/3.13), and review test output rather than only the badge.
+- Run `zguardian scan processes` and `zguardian scan network` on a real Linux host.
+- Record only redacted counts, warnings, and limitations in [M1 validation](M1_VALIDATION.md). Do not upload private process/network data to GitHub.
 
 ## 3. M1 completion requirements
 
