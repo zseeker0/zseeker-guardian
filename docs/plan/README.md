@@ -22,7 +22,7 @@ This folder is the canonical implementation plan for Codex and human contributor
 - M0 foundation: implemented; CI passed on Windows/Linux with Python 3.12/3.13.
 - M1: initial collectors, CLI commands, and unit tests have been committed. Do not call M1 complete until CI and real-host checks pass.
 
-The latest GitHub Actions run for `9e10b65` (run #39) failed at Ruff format check on all four matrix jobs. Lint passed; tests were skipped. Local commit `3776bb6` fixes the formatting issue, and local Ruff plus pytest checks pass on Windows with Python 3.12.10. The fix has not yet been pushed, so CI must be rerun. Windows smoke results and the remaining Linux validation are tracked in [M1 validation](M1_VALIDATION.md).
+GitHub Actions run #40 for commit `77ce70c` passed all four Windows/Linux × Python 3.12/3.13 jobs. Windows smoke results and the deferred real-Linux-host validation are tracked in [M1 validation](M1_VALIDATION.md). M1 remains in progress until the required Linux host check is recorded.
 
 ## Change control
 

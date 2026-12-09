@@ -15,12 +15,11 @@ Do not immediately rewrite the project or create a new scaffold.
 
 ## 2. Current checkout and next tasks
 
-The M1 formatting failure was fixed in local commit `3776bb6` (`style: format process collector`). On Windows 11 AMD64 with Python 3.12.10, local Ruff lint, Ruff format, and pytest pass. Windows CLI smoke checks are recorded in [M1 validation](M1_VALIDATION.md); the network inventory correctly reports a warning when this host's `GetExtendedTcpTable` call fails.
+The M1 formatting fix and Windows network error-handling correction are on `main` through commit `77ce70c`. GitHub Actions run #40 passed all four Windows/Linux × Python 3.12/3.13 jobs. On Windows 11 AMD64 with Python 3.12.10, local Ruff lint, Ruff format, pytest, and CLI smoke checks pass. The network inventory reports a warning when this host's `GetExtendedTcpTable` call fails; see [M1 validation](M1_VALIDATION.md).
 
-The fix and follow-up collector correction are local and have not yet been pushed. Next:
-- Review and push the local commits so GitHub Actions can run.
-- Confirm all four CI jobs pass (Windows/Linux × Python 3.12/3.13), and review test output rather than only the badge.
-- Run `zguardian scan processes` and `zguardian scan network` on a real Linux host.
+The owner deferred the real Linux-host smoke check. M1 remains in progress and M2 must not start until all M1 exit criteria are met and the owner approves milestone progression. Next:
+- Keep M1 tests covering empty inventories, access denied, and partial/error results.
+- When the owner is ready, run `zguardian scan processes` and `zguardian scan network` on a real Linux host.
 - Record only redacted counts, warnings, and limitations in [M1 validation](M1_VALIDATION.md). Do not upload private process/network data to GitHub.
 
 ## 3. M1 completion requirements

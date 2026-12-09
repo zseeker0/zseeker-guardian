@@ -21,11 +21,11 @@ The network call raised `RuntimeError: GetExtendedTcpTable failed` on this host.
 On Windows 11 AMD64 with Python 3.12.10:
 
 - `ruff check --no-cache .` — passed.
-- `ruff format --check --no-cache .` — passed (31 files).
-- `python -m pytest` — passed (10 tests).
+- `ruff format --check --no-cache .` — passed (32 files).
+- `python -m pytest` — passed (14 tests).
 
 ## Remaining M1 evidence
 
-- GitHub Actions has not rerun since the local fixes. The last run for `9e10b65` (#39) failed at formatting on all four jobs; lint passed and tests were skipped.
-- A real Linux host smoke check for process and network inventory is still required.
+- GitHub Actions run #40 for `77ce70c` passed all four Windows/Linux × Python 3.12/3.13 jobs.
+- The owner deferred the real Linux-host smoke check. Process and network commands must still be exercised on a real Linux host before M1 is marked verified.
 - The Windows network API warning should be compared with another Windows host or environment to distinguish a host-specific limitation from a broader psutil/Windows issue.
