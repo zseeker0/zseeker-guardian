@@ -18,9 +18,7 @@ class ProcessCollector(Collector[ProcessRecord]):
         errors: list[str] = []
 
         try:
-            processes = psutil.process_iter(
-                attrs=["pid", "ppid", "name", "status", "create_time"]
-            )
+            processes = psutil.process_iter(attrs=["pid", "ppid", "name", "status", "create_time"])
             for process in processes:
                 try:
                     info = process.info
@@ -35,8 +33,7 @@ class ProcessCollector(Collector[ProcessRecord]):
                     )
                 except psutil.Error as exc:
                     errors.append(
-                        f"process {getattr(process, 'pid', 'unknown')}: "
-                        f"{type(exc).__name__}"
+                        f"process {getattr(process, 'pid', 'unknown')}: {type(exc).__name__}"
                     )
         except psutil.Error as exc:
             errors.append(f"process enumeration: {type(exc).__name__}")
