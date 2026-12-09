@@ -4,14 +4,14 @@
 
 Cross-platform endpoint security monitoring and investigation for Windows and Linux.
 
-> M0 is a foundation release, not a malware scanner or a guarantee that a system is clean.
+> M1 adds read-only process and network inventory. It is not a malware scanner or a guarantee that a system is clean.
 
 ## Principles
 - Read-only by default; no automatic remediation.
 - Evidence, severity, and confidence are kept distinct.
 - Collection failures are visible, never silently treated as clean results.
 - Optional AI stays outside the trusted detection core.
-- Never collect passwords, tokens, private keys, or secret file contents.
+- Never collect passwords, tokens, private keys, command-line arguments, or environment variables.
 
 ## Requirements
 - Python 3.12+
@@ -28,8 +28,13 @@ zguardian system info
 zguardian health
 ```
 
-## M0 scope
-M0 provides project foundations, platform identification, validated data models, safe collector contracts, logging, CLI health checks, tests, and CI. It does not yet perform endpoint threat detection or privileged collection.
+## Read-only inventory
+```bash
+zguardian scan processes
+zguardian scan network
+```
+
+Process inventory includes PID, parent PID, process name, status, and start time in the internal record. It deliberately excludes command-line arguments, usernames, and environment variables. Network inventory includes internet socket endpoints, protocol family/type, status, and PID when available. Operating-system permissions may limit visibility; warnings are displayed rather than treated as an empty/clean result.
 
 ## Development
 ```bash
