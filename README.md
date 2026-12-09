@@ -6,6 +6,14 @@ Cross-platform endpoint security monitoring and investigation for Windows and Li
 
 > M1 adds read-only process and network inventory. It is not a malware scanner or a guarantee that a system is clean.
 
+## Start here
+- [Full project plan and Codex handoff](docs/plan/README.md)
+- [Master plan](docs/plan/MASTER_PLAN.md)
+- [Codex handoff](docs/plan/CODEX_HANDOFF.md)
+- [Milestones](docs/plan/MILESTONES.md)
+- [Security requirements](docs/plan/SECURITY_REQUIREMENTS.md)
+- [Testing and release gates](docs/plan/TESTING_AND_RELEASE.md)
+
 ## Principles
 - Read-only by default; no automatic remediation.
 - Evidence, severity, and confidence are kept distinct.
@@ -20,7 +28,7 @@ Cross-platform endpoint security monitoring and investigation for Windows and Li
 ## Quick start
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows: .venv\\Scripts\\activate
 # Linux: source .venv/bin/activate
 python -m pip install -e ".[dev]"
 zguardian version
