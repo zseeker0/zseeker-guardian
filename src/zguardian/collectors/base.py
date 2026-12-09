@@ -4,18 +4,15 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Generic, TypeVar
-
-T = TypeVar("T")
 
 
 @dataclass(frozen=True, slots=True)
-class CollectionResult(Generic[T]):
+class CollectionResult[T]:
     items: tuple[T, ...]
     errors: tuple[str, ...] = ()
 
 
-class Collector(ABC, Generic[T]):
+class Collector[T](ABC):
     """A collector that gathers a narrowly scoped type of evidence."""
 
     name: str
