@@ -63,6 +63,7 @@ zguardian version
 zguardian system info
 zguardian health
 zguardian scan processes
+# On Windows, run the network scan from Administrator PowerShell.
 zguardian scan network
 ```
 

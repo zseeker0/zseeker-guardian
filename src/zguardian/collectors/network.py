@@ -7,6 +7,8 @@ import psutil
 from zguardian.collectors.base import CollectionResult, Collector
 from zguardian.collectors.models import NetworkConnectionRecord
 
+_SAFE_NATIVE_API_ERRORS = frozenset({"GetExtendedTcpTable failed", "GetExtendedUdpTable failed"})
+
 
 def _format_address(address: object) -> str | None:
     if not address:
@@ -41,6 +43,9 @@ class NetworkCollector(Collector[NetworkConnectionRecord]):
                     )
                 )
         except (psutil.Error, OSError, RuntimeError) as exc:
-            errors.append(f"network enumeration: {type(exc).__name__}")
+            error_name = type(exc).__name__
+            if isinstance(exc, RuntimeError) and str(exc) in _SAFE_NATIVE_API_ERRORS:
+                error_name = f"{error_name}: {exc}"
+            errors.append(f"network enumeration: {error_name}")
 
         return CollectionResult(items=tuple(records), errors=tuple(errors))

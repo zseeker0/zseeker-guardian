@@ -7,6 +7,7 @@
 
 ## Non-negotiable safety
 - Default to read-only behavior. Never implement automatic remediation.
+- On Windows, only the network scan requires an elevated terminal; the CLI must not self-elevate.
 - Do not kill processes, delete files, change firewall/system settings, or modify accounts.
 - Never collect or print passwords, tokens, private keys, or secret file contents.
 - Do not collect process command-line arguments or environment variable values by default.

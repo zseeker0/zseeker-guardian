@@ -145,4 +145,28 @@ def test_network_collector_preserves_windows_api_error(monkeypatch) -> None:
     result = NetworkCollector().collect()
 
     assert result.items == ()
+    assert result.errors == ("network enumeration: RuntimeError: GetExtendedTcpTable failed",)
+
+
+def test_network_collector_preserves_windows_udp_api_error(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "psutil.net_connections",
+        lambda kind: (_ for _ in ()).throw(RuntimeError("GetExtendedUdpTable failed")),
+    )
+
+    result = NetworkCollector().collect()
+
+    assert result.items == ()
+    assert result.errors == ("network enumeration: RuntimeError: GetExtendedUdpTable failed",)
+
+
+def test_network_collector_redacts_unknown_runtime_error(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "psutil.net_connections",
+        lambda kind: (_ for _ in ()).throw(RuntimeError("sensitive details")),
+    )
+
+    result = NetworkCollector().collect()
+
+    assert result.items == ()
     assert result.errors == ("network enumeration: RuntimeError",)

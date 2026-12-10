@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import ctypes
+import sys
+
 import typer
 
 from zguardian import __version__
@@ -19,6 +22,23 @@ system_app = typer.Typer(help="System information and diagnostics.")
 scan_app = typer.Typer(help="Read-only endpoint inventory.")
 app.add_typer(system_app, name="system")
 app.add_typer(scan_app, name="scan")
+
+
+def _is_windows_admin() -> bool:
+    try:
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except (AttributeError, OSError):
+        return False
+
+
+def _require_windows_admin_for_network_scan() -> None:
+    if sys.platform == "win32" and not _is_windows_admin():
+        typer.echo(
+            "On Windows, network scans require an administrator terminal. "
+            "Reopen PowerShell as Administrator and run `zguardian scan network`.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
 
 
 @app.command()
@@ -62,7 +82,8 @@ def scan_processes() -> None:
 
 @scan_app.command("network")
 def scan_network() -> None:
-    """List internet socket metadata; some details may require elevated permissions."""
+    """List internet socket metadata; on Windows, run from an Administrator terminal."""
+    _require_windows_admin_for_network_scan()
     result = NetworkCollector().collect()
     typer.echo(f"Network connections collected: {len(result.items)}")
     for connection in result.items:

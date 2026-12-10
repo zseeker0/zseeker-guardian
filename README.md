@@ -44,6 +44,8 @@ zguardian scan network
 
 Process inventory includes PID, parent PID, process name, status, and start time in the internal record. It deliberately excludes command-line arguments, usernames, and environment variables. Network inventory includes internet socket endpoints, protocol family/type, status, and PID when available. Operating-system permissions may limit visibility; warnings are displayed rather than treated as an empty/clean result.
 
+On Windows, run `zguardian scan network` from an Administrator terminal. The command checks permissions and exits with instructions if the terminal is not elevated; it never requests elevation automatically. Other commands remain usable without elevation.
+
 ## Development
 ```bash
 ruff check .

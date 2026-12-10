@@ -6,6 +6,7 @@ These requirements apply to every milestone and override convenience.
 
 - Read-only by default.
 - Do not run as Administrator/root unless a separately reviewed feature demonstrably requires it.
+- On Windows, `zguardian scan network` requires a user-started administrator terminal for system-wide connection-table access. The CLI checks the token and refuses to scan when it is not elevated; it never self-elevates. Other commands remain unprivileged.
 - Never auto-remediate.
 - Never kill processes, delete or quarantine files, alter firewall rules, edit accounts, change startup settings, or modify system configuration.
 - Never execute arbitrary shell commands received from AI, network, files, or remote users.
