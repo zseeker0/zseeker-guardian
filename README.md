@@ -13,6 +13,7 @@ Cross-platform endpoint security monitoring and investigation for Windows and Li
 - [Milestones](docs/plan/MILESTONES.md)
 - [Security requirements](docs/plan/SECURITY_REQUIREMENTS.md)
 - [Testing and release gates](docs/plan/TESTING_AND_RELEASE.md)
+- [NemesIIS CVE-2026-142748 security research note](docs/security/NEMESIIS-CVE-2026-142748.md) — Codex must audit this before claiming coverage.
 
 ## Principles
 - Read-only by default; no automatic remediation.
